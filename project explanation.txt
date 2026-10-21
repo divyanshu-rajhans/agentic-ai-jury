@@ -72,3 +72,14 @@ Recommendation for the presentation
 Show report.html on screen and walk through it in this order: the overview table, ORD-003 (pause, crash, resume), the bid table in ORD-004, then the error-propagation comparison. Those four views answer all four assigned jury questions with evidence the jury can see.
 
 Know the limits before you walk in: the stale cache is a simulated bug, the RAG is keyword-based TF-IDF rather than embeddings, and the agents are not LLM-driven. You will be asked about at least one of these.
+
+Running with Docker
+
+Build and run the demo from the project directory:
+
+    docker compose up --build
+
+The generated report.html, orders.db, and checkpoints.db are written to the
+local data/ directory. The demo resets its databases at the start of each run.
+Ollama is disabled in Docker by default; to use it, set USE_OLLAMA=1 and
+configure OLLAMA_HOST to point to a reachable Ollama server with qwen2.5:3b.

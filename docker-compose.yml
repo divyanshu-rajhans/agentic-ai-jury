@@ -1,0 +1,8 @@
+services:
+  order-fulfillment:
+    build: .
+    environment:
+      USE_OLLAMA: ${USE_OLLAMA:-0}
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+    volumes:
+      - ./data:/app/data
