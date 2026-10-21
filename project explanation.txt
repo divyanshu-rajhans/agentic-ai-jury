@@ -1,0 +1,74 @@
+1. The project in plain words
+
+It is an automated order processor. An order comes in, and the program decides whether to fulfil it. It does this by checking stock, picking the cheapest courier, asking a human for approval on expensive orders, then reserving the stock and confirming or declining.
+
+The first version was four steps and one decision: enough stock or not. The extension makes it closer to a real system. The data lives in a database, couriers compete for the job, a human signs off on big orders, and the system survives a crash. It also shows what happens when one step gets bad information.
+
+2. How an order flows
+inventory_agent ──not enough──────────────────────────────┐
+      │ enough                                            │
+shipping_agent ──no courier can carry it──────────────────┤
+      │ courier found                                     │
+      ├── value ≤ Rs 5000 ────────────┐                   │
+      └── value > Rs 5000 → human_approval ─rejected──────┤
+                               │ approved                 │
+                               ▼                          ▼
+                          reserve_stock ──failed──→ decline_order
+                               │ ok
+                          confirm_order
+
+Every arrow is a routing function that reads the shared state and returns the next node’s name.
+
+3. The code, section by section
+State (OrderState): the shared dictionary every node reads and writes. It holds the order inputs, then the stock answer, the bids, the winner, the approval decision, the status and the trace log.
+SQLite store: three tables. inventory holds stock and unit price. orders holds every finished order. courier_contracts holds the awarded courier per order, with a status of awarded, confirmed or cancelled.
+RAG: the shipping policy is six short clauses. A small TF-IDF function scores a question against each clause and returns the best match.
+Couriers: each one has a base fee, a rate, a weight limit and a distance limit. A courier bids base + rate × total_kg × km, or declines if the parcel exceeds a limit.
+Nodes: each node returns only the keys it changed. They never edit the old state, which matters once a checkpointer saves it.
+Routers: route_after_inventory, route_after_shipping, route_after_approval and route_after_reserve are the four decision points.
+build_graph: registers the six nodes and the conditional edges, then compiles with the SQLite checkpointer.
+Harness: runs six orders, prints a short summary, asserts the expected outcomes, and writes report.html.
+4. The add-ons
+
+SQLite store (Unit 3). Inventory, orders and contracts persist between runs instead of living in a Python dictionary. The error-propagation demo depends on this, because the damage is a real row in a real table.
+
+Checkpointer (Unit 3). LangGraph saves the graph state to checkpoints.db after every node, keyed by the order ID. In the demo, a high-value order pauses, the program throws away the graph and its database connection, then rebuilds both. It resumes from the saved state at the exact node where it stopped. That is the “resume an interrupted order” requirement.
+
+RAG (Unit 3). The shipping agent retrieves the policy clause about high-value orders and reads the Rs 5000 threshold from its text. Change the clause and the behaviour changes, with no code edit.
+
+Contract-net bidding (Unit 4). This is a negotiation pattern in three steps. The shipping agent announces the parcel, every courier bids or declines, and the cheapest eligible bid wins. Ties go to the alphabetically first courier. In ORD-004, BudgetShip declines because 14.4kg is over its 5kg limit. The bid table makes this visible.
+
+Human approval (Unit 4). If unit_price × quantity is above the threshold, human_approval calls interrupt(), which pauses the graph. A person answers approve or reject, and the graph resumes. One technical point: on resume the node re-runs from its first line, so nothing with side effects may come before interrupt().
+
+Error propagation and the fix (Unit 4). The inventory agent is made to read a stale cache that says 40 gizmos when the real stock is 0.
+
+Without the fix: every later agent trusts that answer. A courier is contracted, stock drops to -2, and the order is confirmed.
+With the fix: reserve_stock runs UPDATE inventory SET stock = stock - qty WHERE item=? AND stock >= qty against the real database. That is one atomic statement, and it fails. The order is declined and the courier contract is cancelled.
+5. Jury questions and answers
+
+1. Why calculate shipping only after inventory is confirmed?
+It would be wasted work on an order that will be declined. In the extended version it is also wasted contract activity, because couriers bid and a contract gets awarded. The graph enforces this: shipping_agent is reachable only from the “enough stock” branch.
+
+2. How does decline_order get triggered?
+inventory_agent sets inventory_ok. route_after_inventory reads it and returns either "shipping_agent" or "decline_order". LangGraph uses that string to pick the next node. decline_order can also be reached from three other places: no courier available, approval rejected, or stock reservation failed.
+
+3. How does the high-value rule work?
+The shipping agent retrieves policy clause P2 and reads the threshold (Rs 5000). It compares that with unit price × quantity. Above the threshold the graph pauses at human_approval and the checkpointer saves it. After the decision it continues to reserve_stock if approved, or to decline_order if rejected, which cancels the courier contract.
+
+4. Where did a wrong inventory answer cause damage downstream?
+In ORD-005. The stale cache said 40 gizmos. Shipping awarded a courier contract (BudgetShip, Rs 360), the order agent decremented stock without checking, and the order was confirmed. Real stock went to -2. In ORD-006 the guarded reserve catches the same wrong answer, and the contract is cancelled.
+
+5. Why do you need a checkpointer?
+Approval can take hours. Without saved state, a restart would lose the order. With it, the order resumes from the pause point. The demo proves it by discarding the graph and reconnecting before resuming.
+
+6. Are these really “agents”?
+Be honest here. They are deterministic graph nodes with separate responsibilities. The couriers are local objects, not separate processes. The LLM only rewords the final message, and its prompt forbids adding numbers. Your answer: the decisions are deliberately deterministic and auditable, and the LLM never decides anything.
+
+7. Why contract the courier before reserving stock?
+Reserving first would lock stock while a human decides, which could block other orders. The cost is that a failed reservation needs a compensating step, which is the contract cancellation. Both orderings are valid, and this one needs the compensation logic.
+
+Recommendation for the presentation
+
+Show report.html on screen and walk through it in this order: the overview table, ORD-003 (pause, crash, resume), the bid table in ORD-004, then the error-propagation comparison. Those four views answer all four assigned jury questions with evidence the jury can see.
+
+Know the limits before you walk in: the stale cache is a simulated bug, the RAG is keyword-based TF-IDF rather than embeddings, and the agents are not LLM-driven. You will be asked about at least one of these.
