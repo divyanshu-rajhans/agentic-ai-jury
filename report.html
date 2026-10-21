@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Order fulfillment - run report</title><style>
+:root{--bg:#fff;--card:#f6f6f3;--text:#1e1e1c;--muted:#6a6963;--line:#dcdbd3;
+--ok:#1b6e45;--okbg:#e4f3ea;--bad:#9c2e28;--badbg:#fbe8e6;--warn:#7d5200;--warnbg:#fff1cf;
+--acc:#27579f;--accbg:#e6eefa}
+@media (prefers-color-scheme: dark){:root{--bg:#171719;--card:#212124;--text:#ececea;--muted:#a3a29b;
+--line:#38383c;--ok:#74d4a4;--okbg:#16322a;--bad:#f29d97;--badbg:#3b1e1c;--warn:#ebc66f;
+--warnbg:#3a2f12;--acc:#8fb6f2;--accbg:#1a2a44}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:26px;margin:0 0 4px;font-weight:600}
+h2{font-size:20px;margin:44px 0 6px;font-weight:600}
+h3{font-size:16px;margin:0;font-weight:600}
+.sub,.muted{color:var(--muted)}
+.sub{margin:0 0 24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{display:block;font-size:26px;line-height:1.2;font-weight:600}
+.stat span{color:var(--muted);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.cardhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cardhead .no{background:var(--accbg);color:var(--acc);border-radius:8px;padding:2px 10px;font-weight:600;font-size:13px}
+.badge{border-radius:20px;padding:2px 12px;font-size:13px;font-weight:600;margin-left:auto}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:6px 0 12px}
+.meta span{color:var(--muted)}
+.meta b{font-weight:500;color:var(--text)}
+.path{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chip{border:1px solid var(--line);border-radius:6px;padding:1px 9px;font-size:12.5px;font-family:ui-monospace,Consolas,monospace}
+.chip.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}
+.chip.off{color:var(--muted);opacity:.55;text-decoration:line-through}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin:6px 0 12px}
+.t th,.t td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.t th{color:var(--muted);font-weight:500;font-size:13px}
+.t .num{text-align:right;font-variant-numeric:tabular-nums}
+.t tr.win td{background:var(--okbg);color:var(--ok);font-weight:600}
+.t tr.inel td{color:var(--muted);text-decoration:line-through}
+.steps{margin:8px 0 12px;padding-left:20px}
+.steps li{margin:3px 0}
+.callout{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;margin:10px 0;font-size:14px}
+.msg{border-left:3px solid var(--line);padding:4px 14px;margin:10px 0;color:var(--text)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--acc);font-size:14px}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg);padding:1px 5px;border-radius:4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cols .card{margin:0}
+.bad-text{color:var(--bad);font-weight:600}
+.ok-text{color:var(--ok);font-weight:600}
+.qa dt{font-weight:600;margin-top:14px}
+.qa dd{margin:4px 0 0}
+</style></head><body><main><h1>Order fulfillment agent &ndash; run report</h1><p class="sub">LangGraph &middot; SQLite store + checkpointer &middot; policy RAG &middot; contract-net couriers &middot; human approval &middot; generated 22 Oct 2026, 01:16</p><div class="stats"><div class="stat"><b>6</b><span>orders processed</span></div><div class="stat"><b>3</b><span>fulfilled</span></div><div class="stat"><b>3</b><span>declined</span></div><div class="stat"><b>2</b><span>paused and resumed</span></div><div class="stat"><b>-2</b><span>stock after the unfixed bug</span></div></div><h2>All orders at a glance</h2><table class="t"><thead><tr><th>Order</th><th>Case</th><th>Value</th><th>Status</th><th>Courier / reason</th></tr></thead><tbody><tr><td>ORD-001</td><td>Normal order, low value (auto-approved)</td><td>Rs 1,500</td><td>fulfilled</td><td>BudgetShip, Rs 472</td></tr><tr><td>ORD-002</td><td>Insufficient stock (decline, shipping never runs)</td><td>Rs 24,000</td><td>declined</td><td>insufficient_stock</td></tr><tr><td>ORD-003</td><td>High-value order: pause, crash, resume, APPROVED</td><td>Rs 6,000</td><td>fulfilled</td><td>HeavyHaul, Rs 920</td></tr><tr><td>ORD-004</td><td>High-value order: pause, resume, REJECTED</td><td>Rs 6,000</td><td>declined</td><td>rejected_by_approver</td></tr><tr><td>ORD-005</td><td>Wrong inventory answer, WITHOUT the fix</td><td>Rs 1,600</td><td>fulfilled</td><td>BudgetShip, Rs 360</td></tr><tr><td>ORD-006</td><td>Wrong inventory answer, WITH the fix</td><td>Rs 1,600</td><td>declined</td><td>reservation_failed</td></tr></tbody></table><h2>Order-by-order results</h2><p class="muted">Highlighted chips show which graph nodes ran. Struck-through chips were never reached.</p><div class="card"><div class="cardhead"><span class="no">#1</span><h3>Normal order, low value (auto-approved)</h3><span class="badge ok">Fulfilled</span></div><div class="meta"><div><span>Order</span> <b>ORD-001</b></div><div><span>Item</span> <b>widget x 3</b></div><div><span>Weight</span> <b>1.2 kg each</b></div><div><span>Distance</span> <b>150 km</b></div><div><span>Order value</span> <b>Rs 1,500</b></div></div><div class="path"><span class="chip on">inventory_agent</span><span class="chip on">shipping_agent</span><span class="chip off">human_approval</span><span class="chip on">reserve_stock</span><span class="chip on">confirm_order</span><span class="chip off">decline_order</span></div><b>Contract-net bids</b><table class="t"><thead><tr><th>Courier</th><th>Eligible</th><th class="num">Bid</th><th>Why</th><th></th></tr></thead><tbody><tr class=""><td>SpeedEx</td><td>Yes</td><td class="num">Rs 620.00</td><td>within limits</td><td></td></tr><tr class="win"><td>BudgetShip</td><td>Yes</td><td class="num">Rs 472.00</td><td>within limits</td><td>Winner</td></tr><tr class=""><td>HeavyHaul</td><td>Yes</td><td class="num">Rs 524.00</td><td>within limits</td><td></td></tr></tbody></table><div class="msg">Subject: Order Confirmation ORD-001
+
+Dear [Customer],
+
+Thank you for your order ORD-001. We&#x27;ve processed it and it includes 3 widgets. Your shipment will be handled by BudgetShip and the cost is Rs 472.00.
+
+Best regards,  
+[Your Name]  
+Alibaba Cloud Support</div><details><summary>Full execution trace (9 steps)</summary><pre>[inventory_agent] source=db item=&#x27;widget&#x27; requested=3 reports_available=50 -&gt; SUFFICIENT (order value Rs 1500.0)
+[shipping_agent] RAG retrieved (score 0.698): &quot;P2: Orders with a total value above Rs 5000 are high-value o...&quot; -&gt; approval threshold = Rs 5000
+[shipping_agent] RAG bidding rules retrieved: P4, P3
+[shipping_agent] call for bids: 3.6kg over 150km to 3 couriers
+[shipping_agent] contract awarded to BudgetShip at Rs 472.0
+[shipping_agent] order value Rs 1500.0 &lt;= Rs 5000 -&gt; auto-approved
+[reserve_stock] GUARDED reserve against real DB -&gt; reserved
+[confirm_order] message reworded via Ollama (qwen2.5:3b)
+[confirm_order] order row saved, courier contract confirmed, STATUS = FULFILLED</pre></details></div><div class="card"><div class="cardhead"><span class="no">#2</span><h3>Insufficient stock (decline, shipping never runs)</h3><span class="badge bad">Declined</span></div><div class="meta"><div><span>Order</span> <b>ORD-002</b></div><div><span>Item</span> <b>gadget x 20</b></div><div><span>Weight</span> <b>0.8 kg each</b></div><div><span>Distance</span> <b>300 km</b></div><div><span>Order value</span> <b>Rs 24,000</b></div></div><div class="path"><span class="chip on">inventory_agent</span><span class="chip off">shipping_agent</span><span class="chip off">human_approval</span><span class="chip off">reserve_stock</span><span class="chip off">confirm_order</span><span class="chip on">decline_order</span></div><div class="msg">Hi [Name], I&#x27;m sorry to inform that we were unable to place your order (ORD-002). Only 5 units of the gadget are in stock and you requested 20. Hope to serve you soon!</div><details><summary>Full execution trace (3 steps)</summary><pre>[inventory_agent] source=db item=&#x27;gadget&#x27; requested=20 reports_available=5 -&gt; INSUFFICIENT (order value Rs 24000.0)
+[decline_order] message reworded via Ollama (qwen2.5:3b)
+[decline_order] reason=insufficient_stock, STATUS = DECLINED</pre></details></div><div class="card"><div class="cardhead"><span class="no">#3</span><h3>High-value order: pause, crash, resume, APPROVED</h3><span class="badge ok">Fulfilled</span></div><div class="meta"><div><span>Order</span> <b>ORD-003</b></div><div><span>Item</span> <b>gadget x 5</b></div><div><span>Weight</span> <b>0.8 kg each</b></div><div><span>Distance</span> <b>300 km</b></div><div><span>Order value</span> <b>Rs 6,000</b></div></div><div class="path"><span class="chip on">inventory_agent</span><span class="chip on">shipping_agent</span><span class="chip on">human_approval</span><span class="chip on">reserve_stock</span><span class="chip on">confirm_order</span><span class="chip off">decline_order</span></div><b>Contract-net bids</b><table class="t"><thead><tr><th>Courier</th><th>Eligible</th><th class="num">Bid</th><th>Why</th><th></th></tr></thead><tbody><tr class=""><td>SpeedEx</td><td>Yes</td><td class="num">Rs 1,280.00</td><td>within limits</td><td></td></tr><tr class=""><td>BudgetShip</td><td>Yes</td><td class="num">Rs 1,000.00</td><td>within limits</td><td></td></tr><tr class="win"><td>HeavyHaul</td><td>Yes</td><td class="num">Rs 920.00</td><td>within limits</td><td>Winner</td></tr></tbody></table><b>Human approval and resume</b><ol class="steps"><li>Paused at <code>human_approval</code>: order value Rs 6,000 is above the Rs 5,000 threshold (courier HeavyHaul, shipping Rs 920).</li><li>Crash simulated: the graph object and the SQLite connection were thrown away.</li><li>Recovered from the checkpoint (thread <code>ORD-003</code>), next node = <code>human_approval</code>.</li><li>Decision by <b>manager</b>: <b>APPROVED</b>.</li></ol><div class="msg">Thank you for your order ORD-003, we&#x27;ve processed it with 5 gadgets. Shipping is by HeavyHaul at Rs 920. We look forward to keeping in touch!</div><details><summary>Full execution trace (10 steps)</summary><pre>[inventory_agent] source=db item=&#x27;gadget&#x27; requested=5 reports_available=5 -&gt; SUFFICIENT (order value Rs 6000.0)
+[shipping_agent] RAG retrieved (score 0.698): &quot;P2: Orders with a total value above Rs 5000 are high-value o...&quot; -&gt; approval threshold = Rs 5000
+[shipping_agent] RAG bidding rules retrieved: P4, P3
+[shipping_agent] call for bids: 4kg over 300km to 3 couriers
+[shipping_agent] contract awarded to HeavyHaul at Rs 920.0
+[shipping_agent] order value Rs 6000.0 &gt; Rs 5000 -&gt; HUMAN APPROVAL REQUIRED
+[human_approval] decision by manager: APPROVED
+[reserve_stock] GUARDED reserve against real DB -&gt; reserved
+[confirm_order] message reworded via Ollama (qwen2.5:3b)
+[confirm_order] order row saved, courier contract confirmed, STATUS = FULFILLED</pre></details></div><div class="card"><div class="cardhead"><span class="no">#4</span><h3>High-value order: pause, resume, REJECTED</h3><span class="badge bad">Declined</span></div><div class="meta"><div><span>Order</span> <b>ORD-004</b></div><div><span>Item</span> <b>widget x 12</b></div><div><span>Weight</span> <b>1.2 kg each</b></div><div><span>Distance</span> <b>200 km</b></div><div><span>Order value</span> <b>Rs 6,000</b></div></div><div class="path"><span class="chip on">inventory_agent</span><span class="chip on">shipping_agent</span><span class="chip on">human_approval</span><span class="chip off">reserve_stock</span><span class="chip off">confirm_order</span><span class="chip on">decline_order</span></div><b>Contract-net bids</b><table class="t"><thead><tr><th>Courier</th><th>Eligible</th><th class="num">Bid</th><th>Why</th><th></th></tr></thead><tbody><tr class=""><td>SpeedEx</td><td>Yes</td><td class="num">Rs 2,960.00</td><td>within limits</td><td></td></tr><tr class="inel"><td>BudgetShip</td><td>No</td><td class="num">&ndash;</td><td>weight 14.4kg &gt; limit 5kg</td><td></td></tr><tr class="win"><td>HeavyHaul</td><td>Yes</td><td class="num">Rs 1,928.00</td><td>within limits</td><td>Winner</td></tr></tbody></table><b>Human approval and resume</b><ol class="steps"><li>Paused at <code>human_approval</code>: order value Rs 6,000 is above the Rs 5,000 threshold (courier HeavyHaul, shipping Rs 1928).</li><li>Crash simulated: the graph object and the SQLite connection were thrown away.</li><li>Recovered from the checkpoint (thread <code>ORD-004</code>), next node = <code>human_approval</code>.</li><li>Decision by <b>manager</b>: <b>REJECTED</b>.</li></ol><div class="callout">Courier contract with HeavyHaul was awarded earlier, so declining cancelled it (compensation).</div><div class="msg">Hi [Name], I apologize, but your recent order ORD-004 wasn&#x27;t processed due to internal review. We appreciate your patience. Thank you!</div><details><summary>Full execution trace (10 steps)</summary><pre>[inventory_agent] source=db item=&#x27;widget&#x27; requested=12 reports_available=47 -&gt; SUFFICIENT (order value Rs 6000.0)
+[shipping_agent] RAG retrieved (score 0.698): &quot;P2: Orders with a total value above Rs 5000 are high-value o...&quot; -&gt; approval threshold = Rs 5000
+[shipping_agent] RAG bidding rules retrieved: P4, P3
+[shipping_agent] call for bids: 14.4kg over 200km to 3 couriers
+[shipping_agent] contract awarded to HeavyHaul at Rs 1928.0
+[shipping_agent] order value Rs 6000.0 &gt; Rs 5000 -&gt; HUMAN APPROVAL REQUIRED
+[human_approval] decision by manager: REJECTED
+[decline_order] message reworded via Ollama (qwen2.5:3b)
+[decline_order] courier contract with HeavyHaul CANCELLED (compensation)
+[decline_order] reason=rejected_by_approver, STATUS = DECLINED</pre></details></div><h2>Error propagation: a wrong inventory answer</h2><p>The inventory agent reads a stale cache that says 40 gizmos are in stock. The real stock is 0. The same wrong answer is sent through the graph twice.</p><div class="cols"><div class="card"><div class="cardhead"><h3>Without the fix</h3></div><table class="t"><tbody><tr><td>Real stock afterwards</td><td class="bad-text">-2</td></tr><tr><td>Order status</td><td>fulfilled</td></tr><tr><td>Courier contract</td><td>BudgetShip (Rs 360) &ndash; confirmed</td></tr></tbody></table><pre>[inventory_agent] source=stale_cache item=&#x27;gizmo&#x27; requested=2 reports_available=40 -&gt; SUFFICIENT (order value Rs 1600.0)
+[reserve_stock] NAIVE reserve (trusts upstream inventory answer, no re-check)</pre><p class="muted">Every downstream agent trusted the first answer: a courier was contracted, stock went negative and the order was confirmed.</p></div><div class="card"><div class="cardhead"><h3>With the fix</h3></div><table class="t"><tbody><tr><td>Real stock afterwards</td><td class="ok-text">0</td></tr><tr><td>Order status</td><td>declined (reservation_failed)</td></tr><tr><td>Courier contract</td><td>BudgetShip (Rs 360) &ndash; cancelled</td></tr></tbody></table><pre>[inventory_agent] source=stale_cache item=&#x27;gizmo&#x27; requested=2 reports_available=40 -&gt; SUFFICIENT (order value Rs 1600.0)
+[reserve_stock] GUARDED reserve against real DB -&gt; FAILED (real stock &lt; requested)</pre><p class="muted">The order agent re-checks stock with one atomic UPDATE ... WHERE stock &gt;= qty. It fails, the order is declined and the courier contract is cancelled.</p></div></div><details><summary>Full traces for both runs</summary><pre>WITHOUT FIX
+[inventory_agent] source=stale_cache item=&#x27;gizmo&#x27; requested=2 reports_available=40 -&gt; SUFFICIENT (order value Rs 1600.0)
+[shipping_agent] RAG retrieved (score 0.698): &quot;P2: Orders with a total value above Rs 5000 are high-value o...&quot; -&gt; approval threshold = Rs 5000
+[shipping_agent] RAG bidding rules retrieved: P4, P3
+[shipping_agent] call for bids: 4kg over 100km to 3 couriers
+[shipping_agent] contract awarded to BudgetShip at Rs 360.0
+[shipping_agent] order value Rs 1600.0 &lt;= Rs 5000 -&gt; auto-approved
+[reserve_stock] NAIVE reserve (trusts upstream inventory answer, no re-check)
+[confirm_order] message reworded via Ollama (qwen2.5:3b)
+[confirm_order] order row saved, courier contract confirmed, STATUS = FULFILLED
+
+WITH FIX
+[inventory_agent] source=stale_cache item=&#x27;gizmo&#x27; requested=2 reports_available=40 -&gt; SUFFICIENT (order value Rs 1600.0)
+[shipping_agent] RAG retrieved (score 0.698): &quot;P2: Orders with a total value above Rs 5000 are high-value o...&quot; -&gt; approval threshold = Rs 5000
+[shipping_agent] RAG bidding rules retrieved: P4, P3
+[shipping_agent] call for bids: 4kg over 100km to 3 couriers
+[shipping_agent] contract awarded to BudgetShip at Rs 360.0
+[shipping_agent] order value Rs 1600.0 &lt;= Rs 5000 -&gt; auto-approved
+[reserve_stock] GUARDED reserve against real DB -&gt; FAILED (real stock &lt; requested)
+[decline_order] message reworded via Ollama (qwen2.5:3b)
+[decline_order] courier contract with BudgetShip CANCELLED (compensation)
+[decline_order] reason=reservation_failed, STATUS = DECLINED</pre></details><h2>RAG over the shipping policy</h2><table class="t"><thead><tr><th>Question</th><th>Score</th><th>Retrieved clause</th></tr></thead><tbody><tr><td>How long does delivery take across states?</td><td>0.498</td><td>P1: Standard delivery takes 3 to 5 working days within the same state and 5 to 8 working days across states.</td></tr><tr><td>What happens if stock runs out at confirmation?</td><td>0.437</td><td>P5: If stock cannot be reserved at confirmation time, the order must be declined and any shipping contract cancelled.</td></tr><tr><td>Who wins when two couriers bid the same price?</td><td>0.646</td><td>P4: The cheapest eligible bid wins the shipping contract. If two bids have the same price, the tie is broken alphabetically by courier name.</td></tr></tbody></table><p class="muted">The shipping agent also uses retrieval to read the Rs 5000 approval threshold from clause P2 instead of hard-coding it.</p><h2>What is stored in SQLite</h2><b>inventory</b><table class="t"><thead><tr><th>item</th><th>stock</th></tr></thead><tbody><tr><td>gadget</td><td>0</td></tr><tr><td>gizmo</td><td>0</td></tr><tr><td>widget</td><td>47</td></tr></tbody></table><b>orders</b><table class="t"><thead><tr><th>order</th><th>item</th><th>qty</th><th>value</th><th>status</th><th>courier</th><th>shipping</th><th>reason</th></tr></thead><tbody><tr><td>ORD-001</td><td>widget</td><td>3</td><td>1500.0</td><td>fulfilled</td><td>BudgetShip</td><td>472.0</td><td></td></tr><tr><td>ORD-002</td><td>gadget</td><td>20</td><td>24000.0</td><td>declined</td><td></td><td></td><td>insufficient_stock</td></tr><tr><td>ORD-003</td><td>gadget</td><td>5</td><td>6000.0</td><td>fulfilled</td><td>HeavyHaul</td><td>920.0</td><td></td></tr><tr><td>ORD-004</td><td>widget</td><td>12</td><td>6000.0</td><td>declined</td><td></td><td></td><td>rejected_by_approver</td></tr><tr><td>ORD-005</td><td>gizmo</td><td>2</td><td>1600.0</td><td>fulfilled</td><td>BudgetShip</td><td>360.0</td><td></td></tr><tr><td>ORD-006</td><td>gizmo</td><td>2</td><td>1600.0</td><td>declined</td><td></td><td></td><td>reservation_failed</td></tr></tbody></table><b>courier contracts</b><table class="t"><thead><tr><th>order</th><th>courier</th><th>price</th><th>status</th></tr></thead><tbody><tr><td>ORD-001</td><td>BudgetShip</td><td>472.0</td><td>confirmed</td></tr><tr><td>ORD-003</td><td>HeavyHaul</td><td>920.0</td><td>confirmed</td></tr><tr><td>ORD-004</td><td>HeavyHaul</td><td>1928.0</td><td>cancelled</td></tr><tr><td>ORD-005</td><td>BudgetShip</td><td>360.0</td><td>confirmed</td></tr><tr><td>ORD-006</td><td>BudgetShip</td><td>360.0</td><td>cancelled</td></tr></tbody></table><p class="muted">ORD-005 stays as fulfilled on purpose: it is the record of the damage the bug caused.</p><h2>Likely jury questions</h2><dl class="qa"><dt>How does the high-value rule work?</dt><dd>The shipping agent retrieves policy clause P2, reads the threshold (Rs 5000) and compares it with unit price &times; quantity. Above it, the graph routes to <code>human_approval</code>, calls <code>interrupt()</code> and the checkpointer saves the state. After a decision the graph resumes: approved goes to <code>reserve_stock</code>, rejected goes to <code>decline_order</code>, which cancels the courier contract.</dd><dt>Where did a wrong inventory answer cause damage downstream?</dt><dd>In ORD-005 the stale cache said 40 gizmos. Shipping contracted a courier, the order agent decremented stock without checking (real stock became -2) and the order was confirmed. The fix is the atomic guarded reserve in <code>reserve_stock</code> plus cancelling the contract on failure (ORD-006).</dd></dl></main></body></html>
