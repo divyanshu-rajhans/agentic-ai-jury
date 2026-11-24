@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-11-25T01:09:29",
+  "summary": {
+    "processed": 6,
+    "fulfilled": 3,
+    "declined": 3,
+    "paused_and_resumed": 2,
+    "fulfillment_rate_percent": 50,
+    "total_order_value": 40700.0,
+    "shipping_spend": 1752.0,
+    "guarded_reservations_blocked": 1
+  },
+  "orders": [
+    {
+      "order_id": "ORD-001",
+      "label": "Normal order, low value (auto-approved)",
+      "status": "fulfilled",
+      "reason": null,
+      "order_value": 1500.0,
+      "shipping_cost": 472.0,
+      "courier": "BudgetShip",
+      "paused_and_resumed": false,
+      "visited_nodes": [
+        "confirm_order",
+        "inventory_agent",
+        "reserve_stock",
+        "shipping_agent"
+      ]
+    },
+    {
+      "order_id": "ORD-002",
+      "label": "Insufficient stock (decline, shipping never runs)",
+      "status": "declined",
+      "reason": "insufficient_stock",
+      "order_value": 24000.0,
+      "shipping_cost": null,
+      "courier": null,
+      "paused_and_resumed": false,
+      "visited_nodes": [
+        "decline_order",
+        "inventory_agent"
+      ]
+    },
+    {
+      "order_id": "ORD-003",
+      "label": "High-value order: pause, crash, resume, APPROVED",
+      "status": "fulfilled",
+      "reason": null,
+      "order_value": 6000.0,
+      "shipping_cost": 920.0,
+      "courier": "HeavyHaul",
+      "paused_and_resumed": true,
+      "visited_nodes": [
+        "confirm_order",
+        "human_approval",
+        "inventory_agent",
+        "reserve_stock",
+        "shipping_agent"
+      ]
+    },
+    {
+      "order_id": "ORD-004",
+      "label": "High-value order: pause, resume, REJECTED",
+      "status": "declined",
+      "reason": "rejected_by_approver",
+      "order_value": 6000.0,
+      "shipping_cost": 1928.0,
+      "courier": "HeavyHaul",
+      "paused_and_resumed": true,
+      "visited_nodes": [
+        "decline_order",
+        "human_approval",
+        "inventory_agent",
+        "shipping_agent"
+      ]
+    },
+    {
+      "order_id": "ORD-005",
+      "label": "Wrong inventory answer, WITHOUT the fix",
+      "status": "fulfilled",
+      "reason": null,
+      "order_value": 1600.0,
+      "shipping_cost": 360.0,
+      "courier": "BudgetShip",
+      "paused_and_resumed": false,
+      "visited_nodes": [
+        "confirm_order",
+        "inventory_agent",
+        "reserve_stock",
+        "shipping_agent"
+      ]
+    },
+    {
+      "order_id": "ORD-006",
+      "label": "Wrong inventory answer, WITH the fix",
+      "status": "declined",
+      "reason": "reservation_failed",
+      "order_value": 1600.0,
+      "shipping_cost": 360.0,
+      "courier": "BudgetShip",
+      "paused_and_resumed": false,
+      "visited_nodes": [
+        "decline_order",
+        "inventory_agent",
+        "reserve_stock",
+        "shipping_agent"
+      ]
+    }
+  ]
+}
