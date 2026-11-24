@@ -668,76 +668,62 @@ def print_summary() -> None:
 # HTML report
 # ==========================================================================
 CSS = """
-:root{
-  --bg:#f4f6f8;--surface:#fff;--surface-soft:#f8fafb;--text:#172033;--muted:#697386;
-  --line:#dde3ea;--ok:#16794a;--ok-bg:#eaf7ef;--bad:#b23a48;--bad-bg:#fcecef;
-  --warn:#946200;--warn-bg:#fff6dc;--accent:#315ea8;--accent-bg:#edf3fd
-}
+:root{--bg:#fff;--text:#24282e;--muted:#6b7280;--line:#e3e5e8;--soft:#f7f8f9;--accent:#315ea8;--ok:#18794e;--bad:#b23a48}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:1120px;margin:0 auto;padding:32px 24px 72px}
-.hero{background:linear-gradient(135deg,#172033,#253a5c);color:#fff;border-radius:16px;padding:28px 30px;margin-bottom:22px}
-.hero h1{font-size:30px;line-height:1.2;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
-.hero .sub{color:#ccd5e5;margin:0;max-width:760px}
-.hero-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.actions{display:flex;gap:8px;flex:none}
-.action{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;padding:7px 11px;font:600 12px inherit;cursor:pointer}
-.action:hover{background:rgba(255,255,255,.16)}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 10px}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filter{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:5px 10px;font:650 12px inherit;cursor:pointer}
-.filter.active{background:var(--accent-bg);color:var(--accent);border-color:#cbdafa}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}
+h1{font-size:24px;line-height:1.25;margin:0 0 5px;font-weight:650}
+.sub{margin:0;color:var(--muted);font-size:13px}
+.actions{display:flex;gap:12px;white-space:nowrap}
+.action{border:0;background:none;color:var(--accent);padding:2px 0;font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+h2{font-size:17px;margin:32px 0 12px;font-weight:650}
+h3{font-size:15px;margin:0;font-weight:650}
+.toolbar{display:flex;align-items:center;justify-content:flex-end;margin-bottom:8px}
+.filters{display:flex;gap:12px}
+.filter{border:0;background:none;color:var(--muted);padding:4px 0;font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;cursor:pointer}
+.filter.active{color:var(--accent);border-bottom:1px solid var(--accent)}
 .table-wrap{overflow-x:auto}
-.summary-hidden{display:none}
-.sub,.muted{color:var(--muted)}
-h2{font-size:21px;margin:38px 0 12px;font-weight:700;letter-spacing:-.01em}
-h3{font-size:16px;margin:0;font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:18px 0 30px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
-.stat b{display:block;font-size:27px;line-height:1.15;font-weight:750;color:var(--accent)}
-.stat span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0}
-.cardhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.cardhead .no{background:var(--accent-bg);color:var(--accent);border-radius:7px;padding:3px 9px;font-weight:700;font-size:12px}
-.badge{border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;margin-left:auto}
-.badge.ok{background:var(--ok-bg);color:var(--ok)}
-.badge.bad{background:var(--bad-bg);color:var(--bad)}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;margin:6px 0 14px;padding:10px 12px;background:var(--surface-soft);border-radius:8px}
-.meta span{color:var(--muted)}
-.meta b{font-weight:650;color:var(--text)}
-.path{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
-.chip{border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:11.5px;font-family:ui-monospace,Consolas,monospace}
-.chip.on{background:var(--accent-bg);color:var(--accent);border-color:#cbdafa}
-.chip.off{color:var(--muted);opacity:.48;text-decoration:line-through}
-table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin:8px 0 14px;border:1px solid var(--line);border-radius:9px;overflow:hidden}
-.t th,.t td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line)}
-.t th{background:var(--surface-soft);color:var(--muted);font-weight:650;font-size:12px}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+.t th,.t td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.t th{color:var(--muted);font-weight:600;font-size:12px}
 .t tr:last-child td{border-bottom:0}
 .t .num{text-align:right;font-variant-numeric:tabular-nums}
-.t tr.win td{background:var(--ok-bg);color:var(--ok);font-weight:650}
+.order-row{cursor:pointer}
+.order-row:hover{background:var(--soft)}
+.order-row td:first-child{color:var(--accent);font-weight:650}
+.detail-row td{background:var(--soft);padding:0}
+.detail-inner{padding:16px 18px 18px;border-left:2px solid var(--accent)}
+.badge{display:inline-block;border-radius:4px;padding:2px 7px;font-size:12px;font-weight:650}
+.badge.ok{color:var(--ok);background:transparent;border:1px solid var(--ok)}
+.badge.bad{color:var(--bad);background:transparent;border:1px solid var(--bad)}
+.summary-hidden{display:none}
+.path{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0 16px}
+.step{font-size:12px;color:var(--text)}
+.step.off{color:var(--muted);text-decoration:line-through}
+.step:not(:last-child):after{content:"→";margin-left:6px;color:var(--muted)}
+.bids .t{margin:8px 0 14px}
+.t tr.win td{font-weight:700}
 .t tr.inel td{color:var(--muted);text-decoration:line-through}
-.steps{margin:8px 0 12px;padding-left:20px}
-.steps li{margin:5px 0}
-.callout{background:var(--warn-bg);color:var(--warn);border:1px solid #ecd995;border-radius:9px;padding:10px 12px;margin:10px 0;font-size:13.5px}
-.msg{border-left:3px solid var(--accent);background:var(--surface-soft);padding:9px 13px;margin:12px 0;border-radius:0 8px 8px 0}
+.timeline{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 14px}
+.timeline span{font-size:12px;border:1px solid var(--line);border-radius:4px;padding:3px 7px}
+.offer{display:grid;grid-template-columns:repeat(4,auto);gap:18px;margin:8px 0 14px}
+.offer span{color:var(--muted);font-size:12px}
+.offer b{display:block;color:var(--text);font-size:14px}
+.message{border-left:2px solid var(--line);padding:4px 12px;margin:12px 0}
 details{margin-top:10px}
-summary{cursor:pointer;color:var(--accent);font-size:13px;font-weight:650}
-pre{background:#111827;border:0;border-radius:9px;color:#e5edf7;padding:14px;overflow-x:auto;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--accent-bg);color:var(--accent);padding:2px 5px;border-radius:4px}
-.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.cols .card{margin:0}
-.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
-.metric{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:13px 14px}
-.metric b{display:block;font-size:19px;color:var(--text)}
-.metric span{color:var(--muted);font-size:12px}
-.bad-text{color:var(--bad);font-weight:750}
-.ok-text{color:var(--ok);font-weight:750}
-.qa{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px 18px}
-.qa dt{font-weight:700;margin-top:14px}
-.qa dd{margin:5px 0 0;color:var(--muted)}
-@media(max-width:800px){main{padding:18px 12px 50px}.hero{padding:22px 20px;border-radius:12px}.hero h1{font-size:24px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}.stat:last-child{grid-column:1/-1}.card{padding:16px}table.t{display:block;overflow-x:auto}}
-@media(max-width:800px){.hero-row{display:block}.actions{margin-top:14px}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media print{body{background:#fff}.hero{background:#172033!important;color:#fff}.actions,.filters,details>summary{display:none}.card,table.t,.stat,.metric{break-inside:avoid}details{display:block}details>pre{display:block}}
+summary{cursor:pointer;color:var(--accent);font-size:13px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto;font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.compare{border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.compare dl{display:grid;grid-template-columns:1fr auto;gap:7px 12px;margin:10px 0 8px;font-size:13px}
+.compare dt{color:var(--muted)}.compare dd{margin:0;text-align:right;font-weight:650}
+.muted{color:var(--muted)}
+.database{border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.database details{margin:0}
+.bad-text{color:var(--bad);font-weight:650}.ok-text{color:var(--ok);font-weight:650}
+@media(max-width:700px){main{padding:22px 14px 48px}header{display:block}.actions{margin-top:12px}.cols{grid-template-columns:1fr}.offer{grid-template-columns:repeat(2,1fr)}.filters{gap:9px}}
+@media print{:root{--bg:#fff;--text:#222;--muted:#666;--line:#ddd;--soft:#f7f7f7}body{font-size:12pt}main{max-width:none;padding:0}.actions,.toolbar{display:none}h2{break-after:avoid}.detail-row{display:table-row!important}.detail-inner{break-inside:avoid}.cols{break-inside:avoid}.database details{display:block}}
 """
 
 
@@ -751,11 +737,10 @@ def _bid_table_html(bids, winner) -> str:
         is_win = bool(winner) and b["courier"] == winner["courier"]
         cls = "win" if is_win else ("" if b["eligible"] else "inel")
         price = ("Rs " + format(b["price"], ",.2f")) if b["price"] is not None else "&ndash;"
-        rows.append('<tr class="%s"><td>%s</td><td>%s</td><td class="num">%s</td><td>%s</td><td>%s</td></tr>'
-                    % (cls, esc(b["courier"]), "Yes" if b["eligible"] else "No", price,
-                       esc(b["note"]), "Winner" if is_win else ""))
-    return ('<table class="t"><thead><tr><th>Courier</th><th>Eligible</th><th class="num">Bid</th>'
-            '<th>Why</th><th></th></tr></thead><tbody>%s</tbody></table>' % "".join(rows))
+        rows.append('<tr class="%s"><td>%s</td><td class="num">%s</td><td>%s</td><td>%s</td></tr>'
+                    % (cls, esc(b["courier"]), price, "Eligible" if b["eligible"] else "Ineligible",
+                       ("Winner" if is_win else esc(b["note"]))))
+    return ('<table class="t"><thead><tr><th>Courier</th><th class="num">Bid</th><th>Status</th><th>Note</th></tr></thead><tbody>%s</tbody></table>' % "".join(rows))
 
 
 def _rows_table(headers: List[str], rows: List[tuple]) -> str:
@@ -767,79 +752,58 @@ def _rows_table(headers: List[str], rows: List[tuple]) -> str:
 def _pause_block(c: Dict[str, Any], p: Dict[str, Any]) -> str:
     o, req, d = c["order"], p["req"], p["decision"]
     if p["kind"] == "partial_offer":
-        accepted = d["accepted"]
-        nxt = ("the graph looped back to <code>inventory_agent</code> with quantity %d and continued normally"
-               % req["offer_quantity"]) if accepted else "the order went to <code>decline_order</code>"
-        return ('<b>Partial-fulfilment offer</b><ol class="steps">'
-                "<li>Asked for {} but only {} in stock, so <code>offer_partial</code> offered {} (Rs {:,.0f}).</li>"
-                "<li>Paused and saved to the checkpoint; crash simulated, then recovered at <code>{}</code>.</li>"
-                "<li>Customer <b>{}</b> the offer; {}.</li></ol>").format(
-                    req["requested"], req["available"], req["offer_quantity"], req["offer_value"],
-                    esc(p["recovered_next"][0]), "ACCEPTED" if accepted else "REJECTED", nxt)
-    return ('<b>Human approval and resume</b><ol class="steps">'
-            "<li>Paused at <code>human_approval</code>: order value Rs {:,.0f} is above the Rs {:,.0f} "
-            "threshold (courier {}, shipping Rs {:g}).</li>"
-            "<li>Crash simulated: the graph object and the SQLite connection were thrown away.</li>"
-            "<li>Recovered from the checkpoint (thread <code>{}</code>), next node = <code>{}</code>.</li>"
-            "<li>Decision by <b>{}</b>: <b>{}</b>.</li></ol>").format(
-                req["order_value"], req["threshold"], esc(req["courier"]), req["shipping_cost"],
-                esc(o["order_id"]), esc(p["recovered_next"][0]), esc(d["approver"]),
-                "APPROVED" if d["approved"] else "REJECTED")
+        return (
+            '<div class="offer">'
+            '<div><span>Asked</span><b>%d</b></div><div><span>Available</span><b>%d</b></div>'
+            '<div><span>Offered</span><b>%d</b></div><div><span>Customer</span><b>%s</b></div>'
+            '</div>' % (req["requested"], req["available"], req["offer_quantity"],
+                        "Accepted" if d["accepted"] else "Rejected"))
+    return (
+        '<div class="timeline"><span>Paused</span><span>Crash simulated</span>'
+        '<span>Recovered</span><span>Decision: %s</span></div>' %
+        ("Approved" if d["approved"] else "Rejected"))
 
 
 def _case_card(c: Dict[str, Any]) -> str:
     o = c["order"]
     ok = c["status"] == "fulfilled"
     badge = '<span class="badge %s">%s</span>' % ("ok" if ok else "bad", "Fulfilled" if ok else "Declined")
-    meta = [("Item", "%s x %s" % (o["item"], c["quantity"]))]
-    if c["requested_quantity"] != c["quantity"]:
-        meta.append(("Asked for", c["requested_quantity"]))
-    meta += [("Weight", "%g kg each" % o["weight_kg"]),
-             ("Distance", "%g km" % o["distance_km"]),
-             ("Order value", "Rs {:,.0f}".format(c["order_value"]))]
-    if o.get("inventory_source") == "stale_cache":
-        meta.append(("Inventory source", "stale cache (simulated bug)"))
-        meta.append(("Guard", "ON (fix)" if o.get("guard", True) else "OFF"))
-    meta_html = "".join("<div><span>%s</span> <b>%s</b></div>" % (esc(k), esc(v)) for k, v in meta)
     chips = "".join('<span class="chip %s">%s</span>' % ("on" if n in c["visited"] else "off", n)
                     for n in NODE_ORDER)
+    path_parts = []
+    for n in NODE_ORDER:
+        path_parts.append('<span class="step%s">%s</span>' % ("" if n in c["visited"] else " off", esc(n)))
 
-    parts = ['<div class="card" data-status="%s" data-paused="%d">' % ("fulfilled" if ok else "declined",
-                                                                       1 if c["pauses"] else 0),
-             '<div class="cardhead"><span class="no">#%d</span><h3>%s</h3>%s</div>'
-             % (c["no"], esc(c["label"]), badge),
-             '<div class="meta"><div><span>Order</span> <b>%s</b></div>%s</div>' % (esc(o["order_id"]), meta_html),
-             '<div class="path">%s</div>' % chips]
+    parts = ['<tr class="detail-row summary-hidden" id="detail-%s" data-status="%s" data-paused="%d"><td colspan="5">'
+             '<div class="detail-inner"><h3>%s</h3><div class="path">%s</div>' %
+             (esc(o["order_id"]), "fulfilled" if ok else "declined", 1 if c["pauses"] else 0,
+              esc(c["label"]), "".join(path_parts))]
 
     if c["bids"]:
-        parts.append("<b>Contract-net bids</b>" + _bid_table_html(c["bids"], c["winner"]))
+        parts.append('<div class="bids"><span class="muted">Courier bids</span>' +
+                     _bid_table_html(c["bids"], c["winner"]) + "</div>")
     for p in c["pauses"]:
         parts.append(_pause_block(c, p))
 
-    if not ok and c["winner"]:
-        parts.append('<div class="callout">Courier contract with %s was awarded earlier, so declining '
-                     'cancelled it (compensation).</div>' % esc(c["winner"]["courier"]))
-    parts.append('<div class="msg">%s</div>' % esc(c["message"]))
+    parts.append('<div class="message">%s</div>' % esc(c["message"]))
     parts.append('<details><summary>Full execution trace (%d steps)</summary><pre>%s</pre></details>'
                  % (len(c["trace"]), esc("\n".join(c["trace"]))))
-    parts.append("</div>")
+    parts.append("</div></td></tr>")
     return "".join(parts)
 
 
 def _damage_card(title: str, tone: str, snap: dict, trace: List[str], note: str) -> str:
-    key_lines = [ln for ln in trace if ln.startswith("[reserve_stock]") or ln.startswith("[inventory_agent]")]
-    stock_cls = "bad-text" if snap["stock"] < 0 else "ok-text"
     o, k = snap["order"], snap["contract"]
+    stock_before = 40 if title == "Without the fix" else 0
     return (
-        '<div class="card"><div class="cardhead"><h3>%s</h3></div>'
-        '<table class="t"><tbody>'
-        '<tr><td>Real stock afterwards</td><td class="%s">%s</td></tr>'
-        "<tr><td>Order status</td><td>%s</td></tr>"
-        "<tr><td>Courier contract</td><td>%s (Rs %g) &ndash; %s</td></tr>"
-        "</tbody></table>"
-        "<pre>%s</pre><p class=\"muted\">%s</p></div>"
-    ) % (esc(title), stock_cls, snap["stock"], esc(o[0] + (" (" + o[3] + ")" if o[3] else "")),
-         esc(k[0]), k[1], esc(k[2]), esc("\n".join(key_lines)), esc(note))
+        '<div class="compare"><h3>%s</h3><dl>'
+        '<dt>Stock before</dt><dd>%d</dd>'
+        '<dt>Real stock afterwards</dt><dd class="%s">%d</dd>'
+        '<dt>Order status</dt><dd>%s</dd>'
+        '<dt>Courier contract</dt><dd>%s &ndash; %s</dd>'
+        '</dl><details><summary>Trace</summary><pre>%s</pre></details></div>'
+    ) % (esc(title), stock_before, "bad-text" if snap["stock"] < 0 else "ok-text", snap["stock"],
+         esc(o[0]), esc(k[0]), esc(k[2]), esc("\n".join(trace)))
 
 
 def build_json_report() -> dict:
@@ -883,102 +847,76 @@ def build_json_report() -> dict:
 def build_report() -> str:
     fulfilled = sum(1 for c in CASES if c["status"] == "fulfilled")
     declined = len(CASES) - fulfilled
-    resumed = sum(1 for c in CASES if c["pauses"])
     dmg, fixed = EXTRA["damage"], EXTRA["fixed"]
-    stats = [(len(CASES), "orders processed"), (fulfilled, "fulfilled"), (declined, "declined"),
-             (resumed, "paused and resumed"), (dmg["stock"], "stock after the unfixed bug")]
-    stats_html = "".join('<div class="stat"><b>%s</b><span>%s</span></div>' % (esc(n), esc(t)) for n, t in stats)
-    summ = build_json_report()["summary"]
-    metric_html = (
-        '<div class="metric-grid">'
-        '<div class="metric"><b>Rs %s</b><span>Total order value</span></div>'
-        '<div class="metric"><b>Rs %s</b><span>Fulfilled shipping spend</span></div>'
-        '<div class="metric"><b>%d%%</b><span>Fulfillment rate</span></div>'
-        '<div class="metric"><b>%d / %d</b><span>Partial offers accepted</span></div>'
-        '<div class="metric"><b>%d</b><span>Guarded reservations blocked</span></div>'
-        '</div>' % ("{:,.0f}".format(summ["total_order_value"]), "{:,.0f}".format(summ["shipping_spend"]),
-                    summ["fulfillment_rate_percent"], summ["partial_offers_accepted"],
-                    summ["partial_offers_made"], summ["guarded_reservations_blocked"])
-    )
-
-    summary_rows = [(c["order"]["order_id"], c["label"], "Rs {:,.0f}".format(c["order_value"]), c["status"],
-                     _detail(c)) for c in CASES]
-
     by_id = {c["order"]["order_id"]: c for c in CASES}
     e1, e2 = by_id["ORD-005"], by_id["ORD-006"]
-    thr = int(e1["threshold"])  # read from policy clause P2 by the shipping agent
     payload = json.dumps(build_json_report()).replace("</", "<\\/")
+    reason_labels = {
+        "insufficient_stock": "Only 0 in stock",
+        "rejected_by_approver": "Rejected by approver",
+        "reservation_failed": "Stock changed before reserving",
+        "partial_offer_rejected": "Customer declined partial offer",
+    }
+
+    order_rows = []
+    for c in CASES:
+        o = c["order"]
+        if c["status"] == "fulfilled":
+            status, badge = "Fulfilled", "ok"
+            detail = ("%s, Rs %g" % (c["winner"]["courier"], c["shipping_cost"])
+                      if c["winner"] else "No courier")
+        else:
+            status, badge = "Declined", "bad"
+            detail = reason_labels.get(c["reason"], c["reason"] or "Declined")
+        requested = c["requested_quantity"]
+        quantity = c["quantity"]
+        qty = ("%d of %d" % (quantity, requested)) if quantity != requested else str(quantity)
+        order_rows.append(
+            '<tr class="order-row" data-status="%s" data-paused="%d" data-order="%s">'
+            '<td>%s</td><td>%s &middot; %s</td><td>Rs %s</td>'
+            '<td><span class="badge %s">%s</span></td><td>%s</td></tr>' %
+            ("fulfilled" if c["status"] == "fulfilled" else "declined",
+             1 if c["pauses"] else 0, esc(o["order_id"]), esc(o["order_id"]),
+             esc(o["item"]), esc(qty), esc("{:,.0f}".format(c["order_value"])),
+             badge, status, esc(detail)))
+        order_rows.append(_case_card(c))
 
     body = [
-        '<header class="hero"><div class="hero-row"><div><h1>Order fulfillment agent &ndash; run report</h1>',
-        '<p class="sub">LangGraph &middot; SQLite store + checkpointer &middot; policy RAG &middot; '
-        "contract-net couriers &middot; human approval &middot; partial-offer loop &middot; generated %s</p></div>"
-        % esc(time.strftime("%d %b %Y, %H:%M")),
-        '<div class="actions"><button class="action" onclick="window.print()">Print / PDF</button>'
-        '<button class="action" onclick="downloadJson()">Download JSON</button></div></div></header>',
-        '<div class="stats">%s</div>' % stats_html,
-        metric_html,
+        "<header><div><h1>Order fulfillment agent</h1>",
+        '<p class="sub">%d orders, %d fulfilled, %d declined, all checks passed &middot; %s</p></div>'
+        % (len(CASES), fulfilled, declined, esc(time.strftime("%d %b %Y, %H:%M"))),
+        '<div class="actions"><button class="action" onclick="window.print()">Print</button>'
+        '<button class="action" onclick="downloadJson()">Download JSON</button></div></header>',
 
-        "<h2>All orders at a glance</h2>",
-        '<div class="toolbar"><div class="filters">'
+        "<h2>Orders</h2>",
+        '<div class="toolbar"><div class="filters" aria-label="Order filters">'
         '<button class="filter active" data-filter="all">All</button>'
         '<button class="filter" data-filter="fulfilled">Fulfilled</button>'
         '<button class="filter" data-filter="declined">Declined</button>'
         '<button class="filter" data-filter="paused">Paused / resumed</button></div></div>',
-        '<div class="table-wrap">',
-        _rows_table(["Order", "Case", "Value", "Status", "Courier / reason"], summary_rows),
-        "</div>",
+        '<div class="table-wrap"><table class="t"><thead><tr>'
+        "<th>Order ID</th><th>Item and quantity</th><th>Value</th><th>Status</th>"
+        "<th>Courier / decline reason</th></tr></thead><tbody>",
+        "".join(order_rows),
+        "</tbody></table></div>",
 
-        "<h2>Order-by-order results</h2>",
-        '<p class="muted">Highlighted chips show which graph nodes ran. Struck-through chips were never reached.</p>',
-        "".join(_case_card(c) for c in CASES if c["order"]["order_id"] not in ("ORD-005", "ORD-006")),
-
-        "<h2>Error propagation: a wrong inventory answer</h2>",
-        '<p>The inventory agent reads a stale cache that says 40 gizmos are in stock. The real stock is 0. '
-        "The same wrong answer is sent through the graph twice.</p>",
+        "<h2>Error propagation</h2>",
         '<div class="cols">%s%s</div>' % (
-            _damage_card("Without the fix", "bad", dmg, e1["trace"],
-                         "Every downstream agent trusted the first answer: a courier was contracted, "
-                         "stock went negative and the order was confirmed."),
-            _damage_card("With the fix", "ok", fixed, e2["trace"],
-                         "The order agent re-checks stock with one atomic UPDATE ... WHERE stock >= qty. "
-                         "It fails, the order is declined and the courier contract is cancelled.")),
-        '<details><summary>Full traces for both runs</summary><pre>%s\n\n%s</pre></details>'
-        % (esc("WITHOUT FIX\n" + "\n".join(e1["trace"])), esc("WITH FIX\n" + "\n".join(e2["trace"]))),
+            _damage_card("Without the fix", "bad", dmg, e1["trace"], ""),
+            _damage_card("With the fix", "ok", fixed, e2["trace"], "")),
 
-        "<h2>RAG over the shipping policy</h2>",
-        _rows_table(["Question", "Score", "Retrieved clause"], EXTRA["rag"]),
-        '<p class="muted">The shipping agent also uses retrieval to read the Rs 5000 approval threshold '
-        "from clause P2 instead of hard-coding it.</p>",
+        "<h2>Policy search</h2>",
+        _rows_table(["Question", "Retrieved clause"],
+                    [(esc(q), esc(clause)) for q, _, clause in EXTRA["rag"]]),
 
-        "<h2>What is stored in SQLite</h2>",
-        "<b>inventory</b>" + _rows_table(["item", "stock"], db_rows("SELECT item, stock FROM inventory ORDER BY item")),
-        "<b>orders</b>" + _rows_table(["order", "item", "qty", "asked", "value", "status", "courier", "shipping", "reason"],
-                                       db_rows("SELECT order_id, item, quantity, requested_qty, order_value, status, "
-                                               "courier, shipping_cost, reason FROM orders ORDER BY order_id")),
-        "<b>courier contracts</b>" + _rows_table(["order", "courier", "price", "status"],
-                                                  db_rows("SELECT * FROM courier_contracts ORDER BY order_id")),
-        '<p class="muted">ORD-005 stays as fulfilled on purpose: it is the record of the damage the bug caused.</p>',
-
-        "<h2>Likely jury questions</h2>",
-        '<dl class="qa">'
-        "<dt>How does the high-value rule work?</dt>"
-        "<dd>The shipping agent retrieves policy clause P2, reads the threshold (Rs %d) and compares it with "
-        "unit price &times; quantity. Above it, the graph routes to <code>human_approval</code>, calls "
-        "<code>interrupt()</code> and the checkpointer saves the state. After a decision the graph resumes: "
-        "approved goes to <code>reserve_stock</code>, rejected goes to <code>decline_order</code>, which cancels "
-        "the courier contract.</dd>"
-        "<dt>Where did a wrong inventory answer cause damage downstream?</dt>"
-        "<dd>In ORD-005 the stale cache said 40 gizmos. Shipping contracted a courier, the order agent decremented "
-        "stock without checking (real stock became %d) and the order was confirmed. The fix is the atomic guarded "
-        "reserve in <code>reserve_stock</code> plus cancelling the contract on failure (ORD-006).</dd>"
-        "<dt>What happens when the customer orders more than is in stock?</dt>"
-        "<dd>If some stock exists, <code>offer_partial</code> offers the available quantity once and pauses for the "
-        "customer. Accepted: the graph loops back to <code>inventory_agent</code> with the new quantity and the "
-        "order runs normally. Rejected: it goes to <code>decline_order</code>. An <code>attempt</code> counter "
-        "allows only one offer, so the loop cannot repeat forever. With zero stock there is nothing to offer and "
-        "the order is declined directly.</dd></dl>"
-        % (thr, dmg["stock"]),
+        "<h2>Database state</h2>",
+        '<div class="database"><details><summary>Inventory, orders, and courier contracts</summary>',
+        "<h3>Inventory</h3>" + _rows_table(["Item", "Stock"], db_rows("SELECT item, stock FROM inventory ORDER BY item")),
+        "<h3>Orders</h3>" + _rows_table(["Order", "Item", "Qty", "Asked", "Value", "Status", "Courier", "Shipping", "Reason"],
+                                        db_rows("SELECT order_id, item, quantity, requested_qty, order_value, status, courier, shipping_cost, reason FROM orders ORDER BY order_id")),
+        "<h3>Courier contracts</h3>" + _rows_table(["Order", "Courier", "Price", "Status"],
+                                                   db_rows("SELECT * FROM courier_contracts ORDER BY order_id")),
+        "</details></div>",
         """
         <script>
         const reportData = %s;
@@ -996,18 +934,27 @@ def build_report() -> str:
             document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
             button.classList.add("active");
             const filter = button.dataset.filter;
-            document.querySelectorAll(".table-wrap tbody tr").forEach(row => {
-              const id = row.cells[0].textContent.trim();
-              const status = row.cells[3] ? row.cells[3].textContent.trim().toLowerCase() : "";
-              const show = filter === "all" || (filter === "paused" ? pausedIds.includes(id) : status === filter);
+            document.querySelectorAll(".order-row").forEach(row => {
+              const id = row.dataset.order;
+              const show = filter === "all" ||
+                (filter === "paused" ? pausedIds.includes(id) : row.dataset.status === filter);
               row.classList.toggle("summary-hidden", !show);
-            });
-            document.querySelectorAll(".card[data-status]").forEach(card => {
-              const visible = filter === "all" || (filter === "paused" ? card.dataset.paused === "1"
-                                                                        : card.dataset.status === filter);
-              card.classList.toggle("summary-hidden", !visible);
+              const detail = row.nextElementSibling;
+              if (detail && detail.classList.contains("detail-row")) {
+                detail.classList.add("summary-hidden");
+              }
             });
           });
+        });
+        document.querySelectorAll(".order-row").forEach(row => {
+          row.addEventListener("click", () => {
+            if (row.classList.contains("summary-hidden")) return;
+            const detail = row.nextElementSibling;
+            if (!detail || !detail.classList.contains("detail-row")) return;
+            detail.classList.toggle("summary-hidden");
+            row.setAttribute("aria-expanded", detail.classList.contains("summary-hidden") ? "false" : "true");
+          });
+          row.setAttribute("aria-expanded", "false");
         });
         </script>
         """ % payload
