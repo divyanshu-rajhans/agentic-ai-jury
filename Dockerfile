@@ -18,4 +18,4 @@ RUN mkdir -p /app/data \
 USER app
 WORKDIR /app/data
 
-CMD sh -c "python /app/order_fulfillment_graph.py && cp /app/data/report.html /app/data/index.html && python -m http.server ${PORT:-10000} --directory /app/data"
+CMD sh -c "python /app/order_fulfillment_graph.py; cp /app/data/report.html /app/data/index.html; exec python -m http.server ${PORT:-10000} --bind 0.0.0.0 --directory /app/data"
