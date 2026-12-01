@@ -18,4 +18,4 @@ RUN mkdir -p /app/data \
 USER app
 WORKDIR /app/data
 
-CMD ["python", "/app/order_fulfillment_graph.py", "--no-open"]
+CMD sh -c "python /app/order_fulfillment_graph.py && cp /app/data/report.html /app/data/index.html && python -m http.server ${PORT:-10000} --directory /app/data"
